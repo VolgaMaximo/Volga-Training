@@ -5,7 +5,7 @@ import Link from 'next/link';
 import SegmentVideo from '../../components/SegmentVideo';
 import CheatSheet from '../../components/CheatSheet';
 
-type Material={id:number;title:string;body:string;image:string;section:'starters'|'soups'|'mains'|'seasonal'};
+type Material={id:number;title:string;body:string;image:string;section:'starters'|'soups'|'mains'|'seasonal'|'service'};
 type Section={key:string;label:string;active:boolean};
 
 const STORAGE='https://oswvsqryavzrqwbnjvbc.supabase.co/storage/v1/object/public/training-videos';
@@ -20,7 +20,7 @@ const sections:Section[]=[
 {key:'seasonal',label:'СЕЗОННОЕ МЕНЮ',active:true},
 {key:'desserts',label:'ДЕСЕРТЫ',active:false},
 {key:'drinks',label:'НАПИТКИ',active:false},
-{key:'service',label:'СЕРВИС',active:false},
+{key:'service',label:'СЕРВИС',active:true},
 {key:'cheatsheet',label:'ШПАРГАЛКА',active:true}
 ];
 
@@ -59,6 +59,27 @@ const materials:Material[]=[
 {id:32,title:'ROLLITO DE COL CON SALMÓN Y DORADA',image:'/cards/32-fish-cabbage-rolls.jpg',body:'Rollito de col con salmón y dorada, sin arroz, servido con salsa de fumet.',section:'seasonal'},
 {id:33,title:'RISOTTO DE PATATA CON SETAS',image:'/cards/33-potato-risotto.jpg',body:'Risotto de patata — sin arroz — con setas.',section:'seasonal'},
 {id:34,title:'ROLLO DE MERENGUE CON ESPINO AMARILLO',image:'/cards/34-meringue-sea-buckthorn.jpg',body:'Merengue aireado con crema de queso y espino amarillo.',section:'seasonal'}
+,
+{"id":35,"title":"01. Философия сервиса — Теория","body":"","image":"/cards/%D0%A4%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B0%20VOLGA%20%D0%B2%20%D0%98%D1%81%D0%BF%D0%B0%D0%BD%D0%B8%D0%B8.png","section":"service"},
+{"id":36,"title":"01. Философия сервиса — Манга","body":"","image":"/cards/%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81%20%D0%BE%20%D0%B2%D0%BD%D0%B8%D0%BC%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%BC%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B5.png","section":"service"},
+{"id":37,"title":"02. Встреча и посадка гостей — Теория","body":"","image":"/cards/%D0%A1%20%D1%81%D0%B0%D0%BC%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%BF%D1%80%D0%B8%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20VOLGA.png","section":"service"},
+{"id":38,"title":"02. Встреча и посадка гостей — Манга","body":"","image":"/cards/%D0%93%D0%BE%D1%81%D1%82%D0%B5%D0%BF%D1%80%D0%B8%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D1%81%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3%D0%B0.png","section":"service"},
+{"id":39,"title":"03. Помощь в выборе блюд — Теория","body":"","image":"/cards/%D0%9F%D1%80%D0%B8%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0_%20%D1%83%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8.png","section":"service"},
+{"id":40,"title":"03. Помощь в выборе блюд — Манга","body":"","image":"/cards/%D0%A1%D0%BB%D1%83%D1%88%D0%B0%D0%B9%2C%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D1%8F%D0%B9%2C%20%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D1%83%D0%B9!.png","section":"service"},
+{"id":41,"title":"04. Подготовка стола — Теория","body":"","image":"/cards/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D1%82%D0%BE%D0%BB%D0%B0_%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B0%20%D0%B8%20%D1%82%D0%B5%D1%80%D1%80%D0%B0%D1%81%D0%B0.png","section":"service"},
+{"id":42,"title":"04. Подготовка стола — Манга","body":"","image":"/cards/%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B5%D0%BB%D0%BE%D0%B2%D0%BA%D0%BE%D1%81%D1%82%D0%B8_%20%D1%83%D1%80%D0%BE%D0%BA%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B8%20%D0%B1%D0%BB%D1%8E%D0%B4.png","section":"service"},
+{"id":43,"title":"05. Подача блюд — Теория","body":"","image":"/cards/%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81%20%D0%BE%20%D0%BF%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B5%20%D0%B1%D0%BB%D1%8E%D0%B4.png","section":"service"},
+{"id":44,"title":"05. Подача блюд — Манга","body":"","image":"/cards/%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BD%D1%82%D0%B0.png","section":"service"},
+{"id":45,"title":"06. Сопровождение гостя — Теория","body":"","image":"/cards/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%BF%D1%80%D0%B8%D0%B8%D0%BC%D1%81%D1%82%D0%B2%D0%B0%20VOLGA.png","section":"service"},
+{"id":46,"title":"06. Сопровождение гостя — Манга","body":"","image":"/cards/%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81_%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0%20%D0%B2%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B8.png","section":"service"},
+{"id":47,"title":"07. Уборка посуды и стола — Теория","body":"","image":"/cards/%D0%A3%D0%B1%D0%BE%D1%80%D0%BA%D0%B0%20%D0%BF%D0%BE%D1%81%D1%83%D0%B4%D1%8B%20%D1%81%20%D0%B7%D0%B0%D0%B1%D0%BE%D1%82%D0%BE%D0%B9%20%D0%BE%20%D0%B3%D0%BE%D1%81%D1%82%D1%8F%D1%85.png","section":"service"},
+{"id":48,"title":"07. Уборка посуды и стола — Манга","body":"","image":"/cards/%D0%A3%D0%B1%D0%BE%D1%80%D0%BA%D0%B0%20%D0%BF%D0%BE%D1%81%D1%83%D0%B4%D1%8B_%20%D1%81%D0%BD%D0%B0%D1%87%D0%B0%D0%BB%D0%B0%20%D1%81%D0%BF%D1%80%D0%BE%D1%81%D0%B8.png","section":"service"},
+{"id":49,"title":"08. Завершение трапезы — Теория","body":"","image":"/cards/%D0%97%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B0%D0%BF%D0%B5%D0%B7%D1%8B_%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20%D0%B4%D0%BE%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B2%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.png","section":"service"},
+{"id":50,"title":"08. Завершение трапезы — Манга","body":"","image":"/cards/%D0%9D%D0%B0%D0%BF%D0%BE%D0%BB%D0%B5%D0%BE%D0%BD%20%D0%BD%D0%B0%20%D0%B4%D0%B2%D0%BE%D0%B8%D1%85_%20%D1%81%D0%BB%D0%B0%D0%B4%D0%BA%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5.png","section":"service"},
+{"id":51,"title":"09. Работа с претензиями — Теория","body":"","image":"/cards/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%20%D1%81%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%D0%BC%D0%B8_%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20VOLGA.png","section":"service"},
+{"id":52,"title":"09. Работа с претензиями — Манга","body":"","image":"/cards/%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81%20%D0%BE%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%20%D1%81%20%D0%BF%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%D0%BC%D0%B8%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9.png","section":"service"},
+{"id":53,"title":"10. Расчёт и прощание — Теория","body":"","image":"/cards/%D0%A0%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%B8%D0%B5_%20%D0%B2%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D1%81%D1%82%D0%B0%D1%91%D1%82%D1%81%D1%8F.png","section":"service"},
+{"id":54,"title":"10. Расчёт и прощание — Манга","body":"","image":"/cards/%D0%A0%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%89%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20VOLGA.png","section":"service"}
 ];
 
 export default function Materials(){
@@ -100,7 +121,7 @@ export default function Materials(){
     <SegmentVideo src={SEASONAL_VIDEO} className="trainingVideo"/>
   </div>}
 
-  {selected==='cheatsheet'?<CheatSheet/>:<div className="materialsGrid">{currentMaterials.map(m=><div className="card materialCard" key={m.id}>
+  {selected==='service'?<div className="materialsGrid">{Array.from({length:10},(_,i)=>currentMaterials.slice(i*2,i*2+2)).map((pair,i)=><div className="card materialCard" key={i}><h3>{pair[0].title.split(' — ')[0]}</h3>{pair.map((m,j)=><button key={m.id} className="materialTitle" onClick={()=>setActiveCard(m)}>{j?'Манга':'Теория'}<span>↗</span></button>)}</div>)}</div>:selected==='cheatsheet'?<CheatSheet/>:<div className="materialsGrid">{currentMaterials.map(m=><div className="card materialCard" key={m.id}>
     <button className="materialTitle" onClick={()=>setActiveCard(m)}>{m.title}<span>↗</span></button>
   </div>)}</div>}
 
